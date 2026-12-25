@@ -1,45 +1,44 @@
-// Gives the game its "room": two browsers joined directly over WebRTC by an invite link (#code).
-// PeerJS's public broker only introduces the two sides; game state then travels between them.
+// Gives the game its "room": two browsers that opened the same invite link (#code).
+// State is encrypted with a key made from the code and passed through public MQTT relays over
+// secure WebSocket, so it works across any two networks. All relays are used at once: each message
+// carries the full state and a rising number, so duplicates and losses do no harm.
 {
-const PRE='sleepy-blocks-',rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const id=rand(10),good=/^[a-z0-9]{8}$/;
 let me={peer:id,isMe:true,sameTab:true,kind:'viewer',presence:{}},you=null,snap=[me];
-let peer=null,conn=null,heard=0,host=false,code='',timer=0,say=()=>{};
-const fns=[],fire=()=>{snap=you?[me,you]:[me];queueMicrotask(()=>fns.forEach(f=>f({peers:snap})))};
-const send=()=>{if(conn?.open)try{conn.send(JSON.stringify({i:id,p:me.presence}))}catch{}};
-const room={peers:()=>snap,onPeers(f){fns.push(f);fire()},connected:()=>navigator.onLine,
-  async presence(p){me={...me,presence:{...me.presence,...p}};send();fire()}};
+let nets=[],key=null,topic='',heard=0,seq=0,begun=0,full=0,host=false,code='',due=0,say=()=>{};
+const last=new Map(),fns=[],fire=()=>{snap=you?[me,you]:[me];queueMicrotask(()=>fns.forEach(f=>f({peers:snap})))};
+const up=()=>nets.some(c=>c.connected);
+const room={peers:()=>snap,onPeers(f){fns.push(f);fire()},connected:up,
+  async presence(p){me={...me,presence:{...me.presence,...p}};fire();due||=setTimeout(send,you?170:20)}};
 window.claude={use:async n=>n==='room'?room:null};
 
-function drop(c){if(c!==conn)return;conn=null;you=null;fire();try{c.close()}catch{}
-  say(host?'친구를 기다리는 중입니다.':'친구에게 다시 연결하는 중입니다.');if(!host)later(join)}
-function later(f,ms=2500){clearTimeout(timer);timer=setTimeout(f,ms)}
-function wire(c){conn=c;heard=Date.now();
-  c.on('open',()=>{if(c===conn){heard=Date.now();send()}});
-  c.on('data',s=>{if(c!==conn||typeof s!=='string'||s.length>5000)return;let d;try{d=JSON.parse(s)}catch{return}
-    if(d?.full)return say('이미 다른 사람이 들어와 있습니다. 자리가 나면 연결됩니다.');
-    if(typeof d?.i!=='string'||d.i===id||!d.p||typeof d.p!=='object')return;
-    heard=Date.now();if(!you)say('연결됐습니다. 이름 옆 버튼을 눌러 시작하세요.');
-    you={peer:d.i.slice(0,20),isMe:false,sameTab:false,kind:'viewer',presence:d.p};fire()});
-  c.on('close',()=>drop(c));c.on('error',()=>drop(c))}
-function join(){if(conn?.open||!peer||peer.destroyed)return;if(peer.disconnected){peer.reconnect();return later(join)}
-  if(!peer.open)return later(join);if(conn){const c=conn;conn=null;c.close()}
-  wire(peer.connect(PRE+code,{reliable:true,serialization:'raw'}));later(join,8000)}
-function open(){peer?.destroy();
-  if(!window.Peer||!window.RTCPeerConnection)return say('이 브라우저에서는 온라인 대전을 쓸 수 없습니다.');
-  say('연결하는 중입니다.');
-  const p=peer=host?new Peer(PRE+code,window.PEER_OPTS):new Peer(window.PEER_OPTS);
-  p.on('open',()=>{if(p!==peer)return;if(host){if(!you)say('친구를 기다리는 중입니다.')}else join()});
-  p.on('connection',c=>{if(p!==peer||!host)return c.close();
-    if(conn?.open&&Date.now()-heard<4000){c.on('open',()=>{c.send('{"full":1}');setTimeout(()=>c.close(),500)});return}
-    const old=conn;wire(c);old?.close()});
-  p.on('disconnected',()=>{if(p===peer&&!p.destroyed)setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected)p.reconnect()},2000)});
-  p.on('error',e=>{if(p!==peer)return;
-    if(e.type==='peer-unavailable'){say('친구가 아직 게임을 열어 두지 않았습니다. 기다리는 중입니다.');if(conn&&!conn.open)conn=null;return later(join)}
-    if(!you)say(e.type==='unavailable-id'?'이전 연결을 정리하는 중입니다.':'연결에 문제가 있어 다시 시도합니다.');
-    if(p.destroyed)later(open,4000)})}
-setInterval(()=>{send();if(conn?.open&&Date.now()-heard>8000)drop(conn)},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&peer?.disconnected&&!peer.destroyed)peer.reconnect()});
+const sha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));
+async function send(bye){clearTimeout(due);due=0;if(!key||!up())return;
+  const iv=crypto.getRandomValues(new Uint8Array(12)),t=topic,m={i:id,q:++seq,w:you?.peer||null,p:me.presence};if(bye===true)m.bye=1;
+  const e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(m)))),o=new Uint8Array(12+e.length);
+  o.set(iv);o.set(e,12);for(const c of nets)if(c.connected)c.publish(t,o,{qos:0})}
+async function hear(b){if(b.length<30||b.length>6000)return;let d;
+  try{d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))}catch{return}
+  if(typeof d?.i!=='string'||d.i===id||!Number.isFinite(d.q)||!d.p||typeof d.p!=='object'||d.q<=(last.get(d.i)||0))return;
+  last.set(d.i,d.q);
+  if(d.bye){if(you?.peer===d.i)gone();return}
+  if(you?you.peer!==d.i:d.w&&d.w!==id){if(!you)full=Date.now();return}
+  const first=!you;heard=Date.now();you={peer:d.i,isMe:false,sameTab:false,kind:'viewer',presence:d.p};fire();if(first)send();status()}
+function gone(){you=null;fire();status()}
+function status(){const n=Date.now();say(you?'연결됐습니다. 이름 옆 버튼을 눌러 시작하세요.':
+  !up()?(n-begun<12000?'중계 서버에 접속하는 중입니다.':'중계 서버에 접속하지 못했습니다. 와이파이를 끄고 휴대폰 데이터로 해 보거나 다른 네트워크에서 열어 주세요. 계속 다시 시도합니다.'):
+  n-full<4000?'이미 다른 사람이 들어와 있습니다. 자리가 나면 연결됩니다.':
+  host?'친구를 기다리는 중입니다. 이 화면을 열어 두세요.':'접속했습니다. 친구의 화면을 찾는 중입니다. 친구가 게임을 열어 두었는지 확인해 주세요.')}
+async function open(){nets.forEach(c=>c.end(true));nets=[];you=null;begun=Date.now();
+  if(!window.mqtt||!crypto.subtle)return say('이 브라우저에서는 온라인 대전을 쓸 수 없습니다.');
+  const k=await sha('sleepy-key:'+code);topic='sleepy-blocks/'+Array.from((await sha('sleepy-topic:'+code)).slice(0,12),b=>b.toString(16).padStart(2,'0')).join('');
+  key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+  nets=RELAYS.map(u=>{const c=mqtt.connect(u,{clientId:'sb_'+rand(14),reconnectPeriod:3000,connectTimeout:9000,keepalive:30,queueQoSZero:false});
+    c.on('connect',()=>c.subscribe(topic,()=>{send();status()}));c.on('message',(_,b)=>hear(new Uint8Array(b)));c.on('error',()=>{});c.on('close',status);return c});status()}
+setInterval(()=>{if(!key)return;send();if(you&&Date.now()-heard>7000)gone();status()},1000);
+addEventListener('pagehide',()=>send(true));
 
 addEventListener('DOMContentLoaded',()=>{
   const $=i=>document.getElementById(i);say=t=>{$('link').textContent=t};

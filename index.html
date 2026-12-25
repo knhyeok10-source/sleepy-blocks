@@ -66,7 +66,7 @@ dl{grid-template-columns:1fr 1fr;gap:2px 8px;text-align:center}dt{font-size:13px
 <p id="note" role="status"></p><ul id="who"></ul>
 <button class="go" id="make">초대 링크 만들기</button>
 <div id="share" hidden><input id="url" readonly aria-label="초대 링크"><button class="go" id="copy">링크 복사</button><button class="go alt" id="send">친구에게 보내기</button></div>
-<p id="link" role="status"></p><p id="tip">링크를 아는 사람은 누구나 들어올 수 있고, 연결되면 서로의 IP 주소가 전달됩니다.</p><button class="txt back">뒤로</button></section>
+<p id="link" role="status"></p><p id="tip">링크를 아는 사람은 누구나 들어올 수 있습니다. 게임 내용은 암호화해서 공개 중계 서버로 주고받습니다.</p><button class="txt back">뒤로</button></section>
 <section data-v="pause" hidden><h2>잠시 멈춤</h2><p>블록들이 기다리고 있어요.</p><button class="go" id="cont">계속하기</button><button class="txt back">처음으로</button></section>
 <section data-v="over" hidden><h2 id="ttl">게임 끝</h2><p id="sub" role="status"></p><button class="go" id="again">다시 하기</button><button class="txt back">처음으로</button></section>
 </div></div>
@@ -82,7 +82,7 @@ dl{grid-template-columns:1fr 1fr;gap:2px 8px;text-align:center}dt{font-size:13px
 <button data-a="hold">보관</button>
 <button data-a="cw" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l3 3M20 4v6h-6"/></svg></button>
 </div></div></main>
-<script src="peerjs.min.js"></script><script src="online.js"></script>
+<script src="mqtt.min.js?v=5.18.1"></script><script src="online.js?v=2"></script>
 <script>{
 const $=i=>document.getElementById(i),W=10,H=22,HID=2;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
