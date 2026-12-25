@@ -1,0 +1,9 @@
+# 졸린 블록
+
+브라우저에서 하는 블록 쌓기 게임입니다. 혼자, 컴퓨터와, 또는 초대 링크로 친구와 대전할 수 있습니다. 계정이 필요 없습니다.
+
+빌드 과정 없이 정적 파일만으로 동작합니다. GitHub Pages에서 `main` 브랜치의 루트를 게시하면 됩니다.
+
+- `index.html`: 게임
+- `online.js`: 초대 링크와 WebRTC 연결. 두 브라우저를 처음 이어 줄 때 PeerJS 공개 중계 서버를 사용합니다.
+- `peerjs.min.js`: [PeerJS](https://peerjs.com) (MIT)
