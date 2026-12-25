@@ -27,23 +27,23 @@ dl{margin:0;display:grid;gap:6px}dt{font-size:15px}dd{margin:0;font-size:26px;li
 .say{position:absolute;inset:34% 0 auto;text-align:center;color:#fff;font-size:30px;pointer-events:none;text-shadow:0 2px 0 var(--well),0 0 8px var(--well)}
 #who{text-align:center;color:#fff6ea;font-size:15px}
 #over{position:absolute;inset:6px;border-radius:12px;background:#123f4aeb;color:#fff6ea;display:grid;align-items:safe center;overflow-y:auto;padding:10px;text-align:center}
-section{display:grid;gap:10px;justify-items:center}h2{word-break:keep-all;text-wrap:balance;font-size:28px;font-weight:400;line-height:1.1;margin:0}p{margin:0}
+section{display:grid;gap:10px;justify-items:center}h2{word-break:keep-all;text-wrap:balance;font-size:28px;font-weight:400;line-height:1.1;margin:0}p{margin:0;word-break:keep-all}
 .go{background:var(--hot);color:#2b0714;font-size:20px;width:100%;max-width:210px;min-height:50px;box-shadow:0 4px 0 #b92c57}
 .alt{background:#ffd9a8;color:var(--ink);box-shadow:0 4px 0 #c79a60}.txt{background:none;color:#fff6ea}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:240px}.row .go{font-size:17px;padding:0}
 input{font:inherit;font-size:17px;width:100%;min-height:44px;border:0;border-radius:22px;padding:0 14px;background:#fff6ea;color:var(--ink)}[data-v=net] label{width:100%;text-align:start}a.go{display:grid;place-items:center;border-radius:22px;text-decoration:none}
 #list{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}#list li{display:flex;align-items:center;gap:8px;text-align:start}#list span{flex:1;overflow-wrap:anywhere}#list button{background:var(--hot);color:#2b0714;padding:0 14px;flex:none}#share{width:100%;display:grid;gap:10px;justify-items:center}#tip{font-size:14px}#map{width:100%;max-width:240px;display:grid;gap:6px}#map button{background:#fff6ea;min-height:44px;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;text-align:start}#map button.on{background:var(--hot);color:#2b0714}#map b{font-weight:400;text-align:end}
 select{background:#fff6ea;padding:0 10px;font-size:17px}
-#pad{display:none;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
-#pad button{background:var(--hot);color:#2b0714;height:56px;padding:0;border-radius:28px;box-shadow:0 4px 0 #b92c57;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #b92c57}
-#pad svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-@media(pointer:coarse){#pad{display:grid}#keys,.tokeys{display:none}}
+#pad{display:none;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.hint{display:none}.on #play{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body{overscroll-behavior:none}
+#pad button{background:var(--hot);color:#2b0714;height:74px;padding:0;border-radius:26px;box-shadow:0 4px 0 #b92c57;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #b92c57}
+#pad [data-a=cw]{background:#ffc83d;box-shadow:0 4px 0 #b98411}#pad [data-a=cw]:active{box-shadow:0 1px 0 #b98411}#pad svg{display:block;margin:auto;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(pointer:coarse){#pad{display:grid}.hint{display:block}#keys,.tokeys{display:none}}
 @media(max-width:640px){main{padding:6px}#case{width:100%;padding:10px 12px 20px;border-radius:28px}#pad{display:grid}#keys{display:none}h1{font-size:27px}
 #play,.vs #play{grid-template-columns:auto 84px;gap:10px;justify-content:center;grid-template-rows:auto 1fr}#mew{grid-row:1/3}#side{gap:8px}.vs #opw{grid-column:2;align-self:start;padding:4px;border-radius:10px}#ops{font-size:15px}dd{font-size:21px}#nx{padding:6px}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas>
 <main><div id="case"><header><h1>말랑 방울</h1><button id="snd">소리 켬</button><button id="pause">일시정지</button></header>
 <div id="play"><div class="well" id="mew"><canvas id="me" role="img" aria-label="내 게임판"></canvas><div class="say" id="mes" role="status"></div>
-<div id="over"><section data-v="home"><h2>같은 색 네 개를 붙이세요</h2><p>터진 자리로 떨어지며 또 터지면 연쇄!</p><button class="go" id="solo">혼자 하기</button><p>컴퓨터와 대전</p><div class="row"><button class="go alt" data-lv="0">쉬움</button><button class="go alt" data-lv="1">보통</button><button class="go alt" data-lv="2">어려움</button></div><button class="go alt" id="toNet">친구와 대전</button><label>색 개수 <select id="cols"><option value="3">3색</option><option value="4" selected>4색</option><option value="5">5색</option></select></label><button class="txt tokeys">조작 키 바꾸기</button></section>
+<div id="over"><section data-v="home"><h2>같은 색 네 개를 붙이세요</h2><p>터진 자리로 떨어지며 또 터지면 연쇄!</p><p class="hint">게임판을 밀면 이동, 톡 치면 회전, 아래로 튕기면 떨구기</p><button class="go" id="solo">혼자 하기</button><p>컴퓨터와 대전</p><div class="row"><button class="go alt" data-lv="0">쉬움</button><button class="go alt" data-lv="1">보통</button><button class="go alt" data-lv="2">어려움</button></div><button class="go alt" id="toNet">친구와 대전</button><label>색 개수 <select id="cols"><option value="3">3색</option><option value="4" selected>4색</option><option value="5">5색</option></select></label><button class="txt tokeys">조작 키 바꾸기</button></section>
 <section data-v="keys" hidden><h2>조작 키</h2><p id="kn" role="status"></p><div id="map"></div><button class="go" id="kok">완료</button><button class="txt" id="kre">처음 키로 되돌리기</button></section>
 <section data-v="net" hidden><h2>친구와 대전</h2><label>내 별명<input id="nick" maxlength="10" autocomplete="off"></label><p id="note" role="status"></p><ul id="list"></ul>
 <button class="go" id="make">초대 링크 만들기</button><div id="share" hidden><input id="url" readonly aria-label="초대 링크"><button class="go" id="copy">링크 복사</button><button class="go alt" id="send">친구에게 보내기</button></div>
@@ -53,7 +53,7 @@ select{background:#fff6ea;padding:0 10px;font-size:17px}
 <div id="side"><div id="nx">다음<canvas id="nxt"></canvas></div><dl><div><dt>점수</dt><dd id="score">0</dd></div><div><dt>최고 연쇄</dt><dd id="chain">0</dd></div><div id="bw"><dt>최고 점수</dt><dd id="best">0</dd></div><div id="lw"><dt>레벨</dt><dd id="level">1</dd></div></dl>
 <p id="keys"></p></div>
 <div class="well" id="opw" hidden><div id="who"></div><canvas id="op" role="img" aria-label="컴퓨터 게임판"></canvas><div class="say" id="ops"></div></div></div>
-<div id="pad"><button data-a="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-a="right" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button data-a="down" aria-label="내리기"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></button><button data-a="drop" aria-label="떨구기"><svg viewBox="0 0 24 24"><path d="M5 4l7 7 7-7M5 12l7 7 7-7"/></svg></button><button data-a="ccw" aria-label="반대 회전"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5l-3 3M4 4v6h6"/></svg></button><button data-a="cw" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l3 3M20 4v6h-6"/></svg></button></div>
+<div id="pad"><button data-a="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-a="right" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button data-a="down" aria-label="내리기"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></button><button data-a="cw" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l3 3M20 4v6h-6"/></svg></button></div>
 </div></main>
 <script src="../mqtt.min.js?v=5.18.1"></script><script src="../online.js?v=4"></script>
 <script>{
@@ -133,7 +133,7 @@ const unlock=()=>{try{ac??=new AudioContext();ac.resume().catch(()=>{})}catch{}}
 let vs=null,cd=0;const live=()=>!!vs;
 function make(ai){vs=null;G={t:0,cols:+$('cols').value,seq:[],res:'',ps:ai==null?[player(null)]:[player(null),player(ai)]}}
 function panel(){const on=mode==='play'||mode==='count',v=G.ps[1];$('over').hidden=on;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==mode);$('pause').disabled=!on;$('pause').textContent=live()?'나가기':'일시정지';
-  document.body.classList.toggle('vs',!!v);$('opw').hidden=!v;$('lw').hidden=$('bw').hidden=!!v;if(v)$('who').textContent=vs?vs.name:'컴퓨터 '+AI[v.ai].n;
+  document.body.classList.toggle('vs',!!v);document.body.classList.toggle('on',on);$('opw').hidden=!v;$('lw').hidden=$('bw').hidden=!!v;if(v)$('who').textContent=vs?vs.name:'컴퓨터 '+AI[v.ai].n;
   if(mode==='over'){const p=G.ps[0];$('ttl').textContent=!v?'게임 끝':({win:'이겼습니다!',quit:'이겼습니다!',draw:'비겼습니다',off:'연결이 끊겼습니다'})[G.res]||'졌습니다';$('sub').textContent=`${p.score.toLocaleString()}점, 최고 ${p.top}연쇄${G.res==='best'?'. 최고 기록입니다!':G.res==='quit'?'. 상대가 나갔습니다.':''}`;$('again').disabled=false;$('again').textContent=live()?'다시 붙기':'다시 하기'}hud();people()}
 function hud(){const p=G.ps[0];$('score').textContent=p.score.toLocaleString();$('chain').textContent=p.top;$('best').textContent=Math.max(+store.best||0,G.ps[1]?0:p.score).toLocaleString();$('level').textContent=level(p);$('mes').textContent=p.msg;$('ops').textContent=G.ps[1]?.msg||''}
 function record(){if(!G.ps[1]&&G.ps[0].score>(+store.best||0)){store.best=G.ps[0].score;save();return true}}
@@ -148,7 +148,7 @@ document.querySelectorAll('.back').forEach(b=>b.onclick=()=>go('home'));
 function go(v){if(!vs)record();make(null);bits=[];ch=null;note='';mode=v;release();panel();fit();sync()}
 $('cols').onchange=e=>{store.cols=+e.target.value;save()};
 const sl=()=>{$('snd').textContent=sound?'소리 켬':'소리 끔';$('snd').setAttribute('aria-pressed',sound)};$('snd').onclick=e=>{sound=store.sound=!sound;save();sl();e.currentTarget.blur()};sl();
-let dir=0,das=0,down=false;const held=new Set();function release(){dir=0;down=false;held.clear()}
+let dir=0,das=0,down=false;const held=new Set();function release(){ges=null;dir=0;down=false;held.clear()}
 function press(a){if(mode!=='play')return;const p=G.ps[0];if(a==='down')down=true;else if(a==='left'||a==='right'){dir=a==='left'?-1:1;held.add(dir);das=-170;move(p,dir)}
   else if(!p.p)return;else if(a==='drop'){while(!grounded(p)){p.p.y++;p.score++}lock(p)}else spin(p,a==='cw'?1:-1)}
 function lift(a){if(a==='down')down=false;if(a==='left'||a==='right'){held.delete(a==='left'?-1:1);dir=[...held].pop()||0;das=-170}}
@@ -177,6 +177,16 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.cod
   const a=KEY[e.code];if(a){e.preventDefault();if(!e.repeat)press(a)}});
 addEventListener('keyup',e=>{const a=KEY[e.code];if(a){if(mode==='play')e.preventDefault();lift(a)}});
 document.querySelectorAll('#pad button').forEach(b=>{const a=b.dataset.a;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);press(a)};b.onpointerup=b.onpointercancel=()=>lift(a);b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0){press(a);lift(a)}}});
+// touch on the board: drag = move column by column, pull down = fast fall, flick down = drop, tap = turn
+let ges=null;const play=$('play');
+play.onpointerdown=e=>{if(mode!=='play'||e.pointerType==='mouse'||ges)return;e.preventDefault();try{play.setPointerCapture(e.pointerId)}catch{}ges={id:e.pointerId,x:e.clientX,y:e.clientY,ax:e.clientX,ay:e.clientY,t:e.timeStamp,far:0,i:G.ps[0].i,pull:false,spent:false}};
+play.onpointermove=e=>{const q=ges;if(!q||e.pointerId!==q.id||mode!=='play')return;const X=e.clientX,Y=e.clientY,w=Math.max(20,C*.8);q.far=Math.max(q.far,Math.hypot(X-q.x,Y-q.y));
+  if(!q.pull){while(Math.abs(X-q.ax)>=w){const d=Math.sign(X-q.ax);move(G.ps[0],d);q.ax+=d*w;q.ay=Y}
+    if(!q.spent&&Y-q.ay>w&&Y-q.ay>Math.abs(X-q.ax)*1.3)q.pull=down=true}
+  else if(Y<q.ay+w*.5||Math.abs(X-q.ax)>w*1.6){q.pull=down=false;q.ax=X;q.ay=Y}};
+play.onpointerup=e=>{const q=ges;if(!q||e.pointerId!==q.id)return;ges=null;if(q.pull)down=false;if(mode!=='play'||!G.ps[0].p||q.i!==G.ps[0].i)return;
+  const dx=e.clientX-q.x,dy=e.clientY-q.y,ms=e.timeStamp-q.t;if(q.far<12&&ms<350)press('cw');else if(ms<260&&dy>45&&dy>Math.abs(dx)*1.5)press('drop')};
+play.onpointercancel=e=>{if(ges?.id===e.pointerId){if(ges.pull)down=false;ges=null}};play.oncontextmenu=e=>{if(mode==='play')e.preventDefault()};
 addEventListener('blur',()=>{release();pause()});document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 
 
@@ -278,7 +288,7 @@ function board(c,p,s,w){c.clearRect(0,0,s*6,s*13);const T=s*.7,now=performance.n
     const t=q.d*Math.PI/2+q.va;drop(c,(q.vx+Math.sin(t))*s,(q.vy-Math.cos(t))*s,s,q.c);drop(c,q.vx*s,q.vy*s,s,q.a)}
   for(const m of bits)if(m.w===w){c.fillStyle=COL[m.c][0];c.globalAlpha=m.l;c.beginPath();c.arc(m.x*s,(m.y+1)*s,s*.1,0,7);c.fill()}c.globalAlpha=1;c.restore()}
 function paint(){board(cm,G.ps[0],C,0);if(G.ps[1])board(co,G.ps[1],O,1);cn.clearRect(0,0,400,400);if(!idle())for(let i=0;i<(innerWidth<=640?1:2);i++){const [a,c]=pair(G.ps[0].i+i);drop(cn,N*.8,N*(.15+i*2.4),N,c);drop(cn,N*.8,N*(1.15+i*2.4),N,a)}}
-function advance(dt){if(mode==='count'){cd-=dt;const p=G.ps[0];if(cd>0)p.msg=''+Math.ceil(cd/1000);else{say(p,'시작!');mode='play';panel()}hud()}else if(mode==='play'){G.t+=dt;for(const p of G.ps)if(mode==='play')step(p,dt)}}
+function advance(dt){if(mode==='count'){cd-=dt;const p=G.ps[0];if(cd>0)p.msg=''+Math.ceil(cd/1000);else{say(p,'시작!');mode='play';panel()}hud()}else if(mode==='play'){G.t+=dt;for(const p of G.ps)if(mode==='play')step(p,dt);if(ges&&ges.i!==G.ps[0].i){ges.i=G.ps[0].i;ges.spent=true;if(ges.pull)ges.pull=down=false}}}
 const idle=()=>['home','net'].includes(mode==='keys'?back:mode);
 let last=0;function tick(t){const dt=Math.min(50,Math.max(0,t-last));last=t;advance(dt);if(mode==='play'){for(const m of bits){m.x+=m.vx*dt/1000;m.y+=m.vy*dt/1000;m.vy+=dt*.025;m.l-=dt/600}bits=bits.filter(m=>m.l>0);hud()}if(!idle())paint();requestAnimationFrame(tick)}
 function boot(d){make(null);if(d?.G?.ps){G=d.G;mode=d.mode==='play'?'pause':['pause','over'].includes(d.mode)?d.mode:'home'}panel();fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);requestAnimationFrame(t=>{last=t;tick(t)})}
