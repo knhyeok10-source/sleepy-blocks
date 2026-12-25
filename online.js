@@ -3,7 +3,7 @@
 // secure WebSocket, so it works across any two networks. All relays are used at once: each message
 // carries the full state and a rising number, so duplicates and losses do no harm.
 {
-const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const RELAYS=window.RELAYS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const id=rand(10),good=/^[a-z0-9]{8}$/;
 let me={peer:id,isMe:true,sameTab:true,kind:'viewer',presence:{}},you=null,snap=[me];
