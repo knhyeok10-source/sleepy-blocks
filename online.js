@@ -48,7 +48,7 @@ addEventListener('DOMContentLoaded',()=>{
   $('make').onclick=()=>{host=true;code=rand(8);keep();history.replaceState(null,'','#'+code);show();open()};
   $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(url())}catch{$('url').select();ok=document.execCommand('copy')}
     $('copy').textContent=ok?'복사했습니다':'직접 복사해 주세요';setTimeout(()=>$('copy').textContent='링크 복사',2000)};
-  $('send').onclick=()=>navigator.share({title:'졸린 블록',text:'한 판 붙자!',url:url()}).catch(()=>{});
+  $('send').onclick=()=>navigator.share({title:document.title,text:'한 판 붙자!',url:url()}).catch(()=>{});
   const enter=()=>{const h=location.hash.slice(1);if(!good.test(h)||h===code)return;code=h;
     try{host=sessionStorage.getItem('sleepy-host')===code}catch{}
     show();open();$('toNet').click()};
