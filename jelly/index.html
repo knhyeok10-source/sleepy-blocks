@@ -27,30 +27,31 @@ dl{margin:0;display:grid;gap:6px}dt{font-size:15px}dd{margin:0;font-size:26px;li
 .say{position:absolute;inset:34% 0 auto;text-align:center;color:#fff;font-size:30px;pointer-events:none;text-shadow:0 2px 0 var(--well),0 0 8px var(--well)}
 #who{text-align:center;color:#fff6ea;font-size:15px}
 #over{position:absolute;inset:6px;border-radius:12px;background:#123f4aeb;color:#fff6ea;display:grid;align-items:safe center;overflow-y:auto;padding:10px;text-align:center}
-section{display:grid;gap:10px;justify-items:center}h2{font-size:28px;font-weight:400;line-height:1.1;margin:0}p{margin:0}
+section{display:grid;gap:10px;justify-items:center}h2{word-break:keep-all;text-wrap:balance;font-size:28px;font-weight:400;line-height:1.1;margin:0}p{margin:0}
 .go{background:var(--hot);color:#2b0714;font-size:20px;width:100%;max-width:210px;min-height:50px;box-shadow:0 4px 0 #b92c57}
 .alt{background:#ffd9a8;color:var(--ink);box-shadow:0 4px 0 #c79a60}.txt{background:none;color:#fff6ea}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:240px}.row .go{font-size:17px;padding:0}
 input{font:inherit;font-size:17px;width:100%;min-height:44px;border:0;border-radius:22px;padding:0 14px;background:#fff6ea;color:var(--ink)}[data-v=net] label{width:100%;text-align:start}a.go{display:grid;place-items:center;border-radius:22px;text-decoration:none}
-#list{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}#list li{display:flex;align-items:center;gap:8px;text-align:start}#list span{flex:1;overflow-wrap:anywhere}#list button{background:var(--hot);color:#2b0714;padding:0 14px;flex:none}#share{width:100%;display:grid;gap:10px;justify-items:center}#tip{font-size:14px}
+#list{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}#list li{display:flex;align-items:center;gap:8px;text-align:start}#list span{flex:1;overflow-wrap:anywhere}#list button{background:var(--hot);color:#2b0714;padding:0 14px;flex:none}#share{width:100%;display:grid;gap:10px;justify-items:center}#tip{font-size:14px}#map{width:100%;max-width:240px;display:grid;gap:6px}#map button{background:#fff6ea;min-height:44px;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;text-align:start}#map button.on{background:var(--hot);color:#2b0714}#map b{font-weight:400;text-align:end}
 select{background:#fff6ea;padding:0 10px;font-size:17px}
 #pad{display:none;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 #pad button{background:var(--hot);color:#2b0714;height:56px;padding:0;border-radius:28px;box-shadow:0 4px 0 #b92c57;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #b92c57}
 #pad svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-@media(pointer:coarse){#pad{display:grid}#keys{display:none}}
+@media(pointer:coarse){#pad{display:grid}#keys,.tokeys{display:none}}
 @media(max-width:640px){main{padding:6px}#case{width:100%;padding:10px 12px 20px;border-radius:28px}#pad{display:grid}#keys{display:none}h1{font-size:27px}
 #play,.vs #play{grid-template-columns:auto 84px;gap:10px;justify-content:center;grid-template-rows:auto 1fr}#mew{grid-row:1/3}#side{gap:8px}.vs #opw{grid-column:2;align-self:start;padding:4px;border-radius:10px}#ops{font-size:15px}dd{font-size:21px}#nx{padding:6px}}
 </style></head><body><canvas id="bg" aria-hidden="true"></canvas>
 <main><div id="case"><header><h1>말랑 방울</h1><button id="snd">소리 켬</button><button id="pause">일시정지</button></header>
 <div id="play"><div class="well" id="mew"><canvas id="me" role="img" aria-label="내 게임판"></canvas><div class="say" id="mes" role="status"></div>
-<div id="over"><section data-v="home"><h2>같은 색 네 개를 붙이세요</h2><p>터진 자리로 떨어지며 또 터지면 연쇄!</p><button class="go" id="solo">혼자 하기</button><p>컴퓨터와 대전</p><div class="row"><button class="go alt" data-lv="0">쉬움</button><button class="go alt" data-lv="1">보통</button><button class="go alt" data-lv="2">어려움</button></div><button class="go alt" id="toNet">친구와 대전</button><label>색 개수 <select id="cols"><option value="3">3색</option><option value="4" selected>4색</option><option value="5">5색</option></select></label></section>
+<div id="over"><section data-v="home"><h2>같은 색 네 개를 붙이세요</h2><p>터진 자리로 떨어지며 또 터지면 연쇄!</p><button class="go" id="solo">혼자 하기</button><p>컴퓨터와 대전</p><div class="row"><button class="go alt" data-lv="0">쉬움</button><button class="go alt" data-lv="1">보통</button><button class="go alt" data-lv="2">어려움</button></div><button class="go alt" id="toNet">친구와 대전</button><label>색 개수 <select id="cols"><option value="3">3색</option><option value="4" selected>4색</option><option value="5">5색</option></select></label><button class="txt tokeys">조작 키 바꾸기</button></section>
+<section data-v="keys" hidden><h2>조작 키</h2><p id="kn" role="status"></p><div id="map"></div><button class="go" id="kok">완료</button><button class="txt" id="kre">처음 키로 되돌리기</button></section>
 <section data-v="net" hidden><h2>친구와 대전</h2><label>내 별명<input id="nick" maxlength="10" autocomplete="off"></label><p id="note" role="status"></p><ul id="list"></ul>
 <button class="go" id="make">초대 링크 만들기</button><div id="share" hidden><input id="url" readonly aria-label="초대 링크"><button class="go" id="copy">링크 복사</button><button class="go alt" id="send">친구에게 보내기</button></div>
 <p id="link" role="status"></p><p id="tip">링크를 아는 사람은 누구나 들어올 수 있습니다. 게임 내용은 암호화해서 공개 중계 서버로 주고받습니다.</p><button class="txt back">뒤로</button></section>
-<section data-v="pause" hidden><h2>잠시 멈춤</h2><button class="go" id="cont">계속하기</button><button class="txt back">처음으로</button></section>
+<section data-v="pause" hidden><h2>잠시 멈춤</h2><button class="go" id="cont">계속하기</button><button class="txt tokeys">조작 키 바꾸기</button><button class="txt back">처음으로</button></section>
 <section data-v="over" hidden><h2 id="ttl">게임 끝</h2><p id="sub" role="status"></p><button class="go" id="again">다시 하기</button><button class="txt back">처음으로</button></section></div></div>
 <div id="side"><div id="nx">다음<canvas id="nxt"></canvas></div><dl><div><dt>점수</dt><dd id="score">0</dd></div><div><dt>최고 연쇄</dt><dd id="chain">0</dd></div><div id="bw"><dt>최고 점수</dt><dd id="best">0</dd></div><div id="lw"><dt>레벨</dt><dd id="level">1</dd></div></dl>
-<p id="keys"><span>← → 이동</span><span>↑ X 회전</span><span>Z 반대 회전</span><span>↓ 내리기</span><span>Space 떨구기</span><span>P 일시정지</span></p></div>
+<p id="keys"></p></div>
 <div class="well" id="opw" hidden><div id="who"></div><canvas id="op" role="img" aria-label="컴퓨터 게임판"></canvas><div class="say" id="ops"></div></div></div>
 <div id="pad"><button data-a="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-a="right" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button data-a="down" aria-label="내리기"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></button><button data-a="drop" aria-label="떨구기"><svg viewBox="0 0 24 24"><path d="M5 4l7 7 7-7M5 12l7 7 7-7"/></svg></button><button data-a="ccw" aria-label="반대 회전"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5l-3 3M4 4v6h6"/></svg></button><button data-a="cw" aria-label="회전"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l3 3M20 4v6h-6"/></svg></button></div>
 </div></main>
@@ -151,7 +152,26 @@ let dir=0,das=0,down=false;const held=new Set();function release(){dir=0;down=fa
 function press(a){if(mode!=='play')return;const p=G.ps[0];if(a==='down')down=true;else if(a==='left'||a==='right'){dir=a==='left'?-1:1;held.add(dir);das=-170;move(p,dir)}
   else if(!p.p)return;else if(a==='drop'){while(!grounded(p)){p.p.y++;p.score++}lock(p)}else spin(p,a==='cw'?1:-1)}
 function lift(a){if(a==='down')down=false;if(a==='left'||a==='right'){held.delete(a==='left'?-1:1);dir=[...held].pop()||0;das=-170}}
-const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'cw',KeyX:'cw',KeyZ:'ccw',Space:'drop'};
+// keys: both hands-apart (A D S + J K) and arrow layouts work at once; a player may rebind any action
+const ACT={left:'왼쪽',right:'오른쪽',down:'내리기',cw:'회전',ccw:'반대 회전',drop:'떨구기'};
+const DEF={left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],down:['KeyS','ArrowDown'],cw:['KeyK','ArrowUp','KeyX'],ccw:['KeyJ','KeyZ'],drop:['Space','KeyW']};
+let KEY={},maps={},wait=null,back='home',kmsg='';
+const NAMES={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ShiftLeft:'왼쪽 Shift',ShiftRight:'오른쪽 Shift',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`'};
+const label=c=>NAMES[c]||c.replace(/^(Key|Digit)/,'').replace('Numpad','숫자판 ');
+function bind(){KEY={};for(const a in ACT)for(const c of maps[a])KEY[c]=a;
+  $('keys').replaceChildren(...[...Object.keys(ACT).map(a=>(maps[a].map(label).join(' ')||'없음')+' '+ACT[a]),'P 일시정지'].map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+  $('kn').textContent=wait?ACT[wait]+'에 쓸 키를 누르세요. Esc는 취소입니다.':kmsg||'바꿀 동작을 고르세요.';
+  $('map').replaceChildren(...Object.keys(ACT).map(a=>{const b=document.createElement('button'),t=document.createElement('span'),k=document.createElement('b');b.dataset.k=a;t.textContent=ACT[a];k.textContent=wait===a?'키 입력…':maps[a].map(label).join(' ')||'없음';if(wait===a)b.className='on';b.append(t,k);b.onclick=()=>{wait=wait===a?null:a;kmsg='';bind()};return b}))}
+function reset(){maps=structuredClone(DEF)}
+reset();if(store.keys&&typeof store.keys==='object')for(const a in ACT)if(Array.isArray(store.keys[a]))maps[a]=store.keys[a].filter(c=>typeof c==='string').slice(0,4);
+bind();
+document.querySelectorAll('.tokeys').forEach(b=>b.onclick=()=>{back=mode;mode='keys';wait=null;kmsg='';bind();panel()});
+$('kok').onclick=()=>{wait=null;mode=back;panel()};$('kre').onclick=()=>{reset();delete store.keys;save();wait=null;kmsg='처음 키로 되돌렸습니다.';bind()};
+addEventListener('keydown',e=>{if(!wait||mode!=='keys')return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const c=e.code,a=wait;
+  if(c==='Escape'){wait=null;return bind()}
+  if(!c||c==='KeyP'||/^(Enter|NumpadEnter|Tab|Meta|Control|Alt|CapsLock|Lang|F\d)/.test(c)){kmsg='';bind();$('kn').textContent='그 키는 쓸 수 없습니다. 다른 키를 눌러 주세요.';return}
+  const from=Object.keys(ACT).find(x=>x!==a&&maps[x].includes(c));for(const x in ACT)maps[x]=maps[x].filter(k=>k!==c);maps[a]=[c];wait=null;store.keys=maps;save();
+  kmsg=`${ACT[a]}: ${label(c)}`+(from&&!maps[from].length?`. ${ACT[from]}에 쓸 키가 없으니 새로 정해 주세요.`:'(으)로 바꿨습니다.');bind()},true);
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat&&!e.target.closest?.('input'))mode==='pause'?resume():pause();return}
   if(mode!=='play'){if(e.code==='Enter'&&!e.repeat&&!e.target.closest?.('button,select,input,a')){e.preventDefault();document.querySelector('[data-v]:not([hidden]) .go')?.click()}return}
   const a=KEY[e.code];if(a){e.preventDefault();if(!e.repeat)press(a)}});
@@ -169,7 +189,7 @@ const nameOf=p=>(typeof p.presence.nick==='string'&&p.presence.nick.trim().slice
 const chOf=p=>{const c=p.presence.ch;return c&&typeof c==='object'&&typeof c.to==='string'&&typeof c.n==='string'?c:null};
 const self=()=>room?.peers().find(p=>p.sameTab),others=()=>room?room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'):[];
 const wants=p=>{const c=chOf(p),me=self();return!!(c&&me&&c.to===me.peer&&!used.has(c.n))};
-const calmMode=()=>mode==='home'||mode==='net'||mode==='over',busy=()=>mode==='play'||mode==='count';
+const calmMode=()=>mode==='keys'||mode==='home'||mode==='net'||mode==='over',busy=()=>mode==='play'||mode==='count';
 function ask(id){ch=ch?.to===id&&!used.has(ch.n)?null:{to:id,n:Math.random().toString(36).slice(2,12)};note='';sync();meet();people()}
 function sync(){if(!room)return;const p=G.ps[0],q=p.p,s={nick:$('nick').value.trim().slice(0,10),st:calmMode()?'free':'busy',ch,m:vs?{k:vs.k,b:p.b.flat().join(''),a:q?[q.a,q.c,q.x,q.y,q.d]:null,s:p.st,c:p.ch,o:p.pend,atk:vs.atk,dead:G.res==='lose'||G.res==='draw'}:null},j=JSON.stringify(s);
   if(j!==sent){sent=j;room.presence(s).catch(()=>{sent=''})}}
@@ -257,9 +277,10 @@ function board(c,p,s,w){c.clearRect(0,0,s*6,s*13);const T=s*.7,now=performance.n
   if(p.p){const q=p.p;if(p.ai==null&&!p.net){const h=i=>{let y=q.y;while(y+1<H&&free(p.b,i,y+1))y++;return y},X=q.x+DX[q.d];let a=h(q.x),b=h(X);if(q.d===0)b=a-1;if(q.d===2)a=b-1;for(const [i,y,k] of [[q.x,a,q.a],[X,b,q.c]]){c.fillStyle=COL[k][0];c.globalAlpha=.6;c.beginPath();c.arc((i+.5)*s,(y+.5)*s,s*.17,0,7);c.fill();c.globalAlpha=1}}
     const t=q.d*Math.PI/2+q.va;drop(c,(q.vx+Math.sin(t))*s,(q.vy-Math.cos(t))*s,s,q.c);drop(c,q.vx*s,q.vy*s,s,q.a)}
   for(const m of bits)if(m.w===w){c.fillStyle=COL[m.c][0];c.globalAlpha=m.l;c.beginPath();c.arc(m.x*s,(m.y+1)*s,s*.1,0,7);c.fill()}c.globalAlpha=1;c.restore()}
-function paint(){board(cm,G.ps[0],C,0);if(G.ps[1])board(co,G.ps[1],O,1);cn.clearRect(0,0,400,400);if(mode!=='home'&&mode!=='net')for(let i=0;i<(innerWidth<=640?1:2);i++){const [a,c]=pair(G.ps[0].i+i);drop(cn,N*.8,N*(.15+i*2.4),N,c);drop(cn,N*.8,N*(1.15+i*2.4),N,a)}}
+function paint(){board(cm,G.ps[0],C,0);if(G.ps[1])board(co,G.ps[1],O,1);cn.clearRect(0,0,400,400);if(!idle())for(let i=0;i<(innerWidth<=640?1:2);i++){const [a,c]=pair(G.ps[0].i+i);drop(cn,N*.8,N*(.15+i*2.4),N,c);drop(cn,N*.8,N*(1.15+i*2.4),N,a)}}
 function advance(dt){if(mode==='count'){cd-=dt;const p=G.ps[0];if(cd>0)p.msg=''+Math.ceil(cd/1000);else{say(p,'시작!');mode='play';panel()}hud()}else if(mode==='play'){G.t+=dt;for(const p of G.ps)if(mode==='play')step(p,dt)}}
-let last=0;function tick(t){const dt=Math.min(50,Math.max(0,t-last));last=t;advance(dt);if(mode==='play'){for(const m of bits){m.x+=m.vx*dt/1000;m.y+=m.vy*dt/1000;m.vy+=dt*.025;m.l-=dt/600}bits=bits.filter(m=>m.l>0);hud()}if(mode!=='home'&&mode!=='net')paint();requestAnimationFrame(tick)}
+const idle=()=>['home','net'].includes(mode==='keys'?back:mode);
+let last=0;function tick(t){const dt=Math.min(50,Math.max(0,t-last));last=t;advance(dt);if(mode==='play'){for(const m of bits){m.x+=m.vx*dt/1000;m.y+=m.vy*dt/1000;m.vy+=dt*.025;m.l-=dt/600}bits=bits.filter(m=>m.l>0);hud()}if(!idle())paint();requestAnimationFrame(tick)}
 function boot(d){make(null);if(d?.G?.ps){G=d.G;mode=d.mode==='play'?'pause':['pause','over'].includes(d.mode)?d.mode:'home'}panel();fit();addEventListener('resize',fit);document.fonts?.ready.then(fit);requestAnimationFrame(t=>{last=t;tick(t)})}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>vs?{}:{G,mode});hot?.ready?hot.ready(boot):boot(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>vs?{}:{G,mode:mode==='keys'?back:mode});hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
